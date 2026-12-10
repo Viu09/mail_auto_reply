@@ -5,7 +5,8 @@ Architecture cible sur Railway :
 - **Postgres** (plugin Railway) — base partagee
 - **Service `worker`** — boucle Gmail + analyse Claude (`ROLE=worker`)
 - **Service `api`** — API FastAPI qui sert le dashboard (`ROLE=api`)
-- **Dashboard Next.js** — deploye a part (Vercel ou service Railway), consomme l'API
+- **Service `web`** — dashboard Next.js (dossier racine `web/`, `NEXT_PUBLIC_API_URL` = adresse de l'API),
+  https://mail-auto-reply.up.railway.app (depuis le 10/12/2026 ; Vercel n'est plus utilise)
 
 Les deux services Python partent du **meme repo / meme Dockerfile**, seule la variable `ROLE` change.
 
